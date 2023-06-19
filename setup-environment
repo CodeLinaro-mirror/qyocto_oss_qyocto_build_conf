@@ -73,6 +73,8 @@ if [ -z "$MACHINE" ] && [ -z "$_CONFIGS_FOUND" ]; then
     unset PS3
 fi
 
+[ -e `pwd`/poky/meta/conf/bitbake.conf ] && sed -i 's/-O2 -pipe/-Os -pipe/g' `pwd`/poky/meta/conf/bitbake.conf
+
 # at this point, MACHINE is set, either from env, or explicitely
 # BUILDIR is either set from command line, or needs to be set to build-$MACHINE
 if [ -z "$_BUILDDIR" ]; then
